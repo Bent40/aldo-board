@@ -33,7 +33,7 @@ dash.draw('pipe',(el)=>{if(AB.fail(el,'arch'))return;const rows=AB.ok('arch');el
     const r=p.r,live=!/Engine/.test(r.group),g=svg.append('g').attr('transform','translate('+p.x+','+p.y+')').style('opacity',live?1:0.75);
     g.append('rect').attr('width',bw).attr('height',bh).attr('rx',8).style('fill','var(--color-bg)').style('stroke',AB.col(r.pct)).style('stroke-width',2).style('stroke-dasharray',r.pct==null?'4 3':null);
     g.append('text').attr('class','lab').attr('x',10).attr('y',20).text(r.part.length>24?r.part.slice(0,23)+'…':r.part);
-    g.append('text').attr('class','big').attr('x',10).attr('y',50).style('fill',r.pct==null?'var(--color-fg-muted)':null).style('font-size',r.pct==null?'14px':null).text(r.pct==null?'unmeasured':AB.pct(r.pct));
+    g.append('text').attr('class','big').attr('x',10).attr('y',50).style('fill',r.pct==null?'var(--color-fg-muted)':null).style('font-size',r.pct==null?'14px':null).text(r.pct==null?(r.gain!=null?'+'+r.gain+' pts':'unmeasured'):AB.pct(r.pct));
     g.append('rect').attr('x',10).attr('y',bh-16).attr('width',bw-20).attr('height',6).attr('rx',3).style('fill','var(--cds-chart-grid)');
     if(r.pct!=null)g.append('rect').attr('x',10).attr('y',bh-16).attr('width',(bw-20)*r.pct/100).attr('height',6).attr('rx',3).style('fill',AB.col(r.pct));
     g.append('rect').attr('width',bw).attr('height',bh).style('fill','transparent').on('pointerenter pointermove',(ev)=>tip.show(ev,r.part+': '+r.what+(r.n!=null?' '+r.n+' of '+r.of+'.':'')+(r.set?' '+r.kind+', '+r.set+(r.date?', '+AB.day(r.date):'')+'.':'')+' '+r.note)).on('pointerleave',tip.hide);

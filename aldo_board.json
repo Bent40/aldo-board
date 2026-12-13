@@ -1,7 +1,7 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-12T13:55:00Z",
+   "as_of": "2026-12-13T11:45:00Z",
    "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md",
    "reader_version": "Disassembler reader: brief v2.12 + rulings to Q176; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock (sentence split + locked text); default code chain incl. steps to µ",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
@@ -250,7 +250,8 @@
    "kind": "measured",
    "set": "unseen gain",
    "date": "2026-12-12",
-   "note": "Gain on unseen rounds: 17th +5.7 pts, 18th +6.3 pts, 19th +1.0 pt (scorer fix)."
+   "note": "Gain on unseen rounds: 17th +5.7 pts, 18th +6.3 pts, 19th +1.0 pt (scorer fix), 20th +1.6 pts (general rules, 57.3% -> 58.9%).",
+   "gain": 1.6
   },
   {
    "id": "scene",
@@ -270,13 +271,13 @@
    "group": "Reader (stage 1, active)",
    "part": "Whole record",
    "what": "Every field of every part right for the line.",
-   "pct": 45.8,
-   "n": 88,
+   "pct": 58.9,
+   "n": 113,
    "of": 192,
    "kind": "measured",
-   "set": "unseen (19th)",
+   "set": "unseen (20th, ordinary talk)",
    "date": "2026-12-12",
-   "note": "Tuned 56.3%. Label ceiling 52.8%. Same 19th set now 50.0% after later fixes (seen)."
+   "note": "Tuned 57.1%. Label ceiling 52.8%. 19th set was 45.8% when first scored (different kind of set)."
   },
   {
    "id": "state",
@@ -309,13 +310,13 @@
    "group": "Engine (agreed design)",
    "part": "Planner + task book + memories",
    "what": "Decides with game rules: required / optional / forbidden.",
-   "pct": 56.9,
-   "n": 164,
-   "of": 288,
+   "pct": null,
+   "n": null,
+   "of": null,
    "kind": "measured",
-   "set": "practice, old reader",
-   "date": "2026-12-07",
-   "note": "Old engine, scripted visitor 'topic held'. Goal 75% rested (Q108)."
+   "set": "",
+   "date": "",
+   "note": "Unmeasured in the new design. Old engine end to end (scripted visitor, topic held, practice, old reader, 12-07): 56.9% (164 of 288)."
   },
   {
    "id": "writer",
