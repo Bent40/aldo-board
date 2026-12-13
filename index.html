@@ -31,14 +31,14 @@ window.addEventListener('DOMContentLoaded',()=>{load(true);setInterval(()=>{if(!
 <p>The current stage is the <b>reader</b>: a small fine-tuned model plus a chain of code rules that break each sentence into one fixed record (who speaks, to whom, what action, by whom, on what, when, how many). Every figure below is measured. <b>Unseen</b> means the sets were written and labelled blind and scored once, before any rule was tuned on them. <b>Seen</b> figures overstate. Q-numbers are design decisions, recorded as they were made.</p>
 </section>
 <div class="gauges" id="gauges">
-<div class="g" id="g-unseen" data-embeddable><div class="ring" data-draw="ring" data-k="unseen_last" data-source="status" data-field="pct" data-where="id=unseen_last"></div><b>Unseen</b><span class="mut">newest set</span></div>
-<div class="g" id="g-tuned" data-embeddable><div class="ring" data-draw="ring" data-k="tuned" data-source="status" data-field="pct" data-where="id=tuned"></div><b>Tuned</b><span class="mut">seen sets</span></div>
+<div class="g" id="g-unseen" data-embeddable><div class="ring" data-draw="ring" data-k="unseen_last" data-source="status" data-field="pct" data-where="id=unseen_last"></div><b>Unseen</b><span class="mut">newest set, first read</span></div>
+<div class="g" id="g-tuned" data-embeddable><div class="ring" data-draw="ring" data-k="tuned" data-source="status" data-field="pct" data-where="id=tuned"></div><b>Seen pool</b><span class="mut">new sheet basis</span></div>
 <div class="g" id="g-ceiling" data-embeddable><div class="ring" data-draw="ring" data-k="ceiling" data-source="status" data-field="pct" data-where="id=ceiling"></div><b>Label ceiling</b><span class="mut">labellers agree</span></div>
 <div class="g" id="g-conv" data-embeddable><div class="ring" data-draw="ring" data-k="conv" data-source="status" data-field="pct" data-where="id=conv"></div><b>Conversations</b><span class="mut">unseen</span></div>
 <div class="g" id="g-stay" data-embeddable><div class="ring" data-draw="ring" data-k="stay" data-source="status" data-field="pct" data-where="id=stay"></div><b>Old engine</b><span class="mut">topic held</span></div>
 <div class="g" id="g-sheet" data-embeddable><div class="ring" data-draw="ring" data-k="sheetok" data-source="status" data-field="pct" data-where="id=sheetok"></div><b>Sheets right</b><span class="mut">on failing fields</span></div>
 </div>
-<p class="key mut">Whole lines fully right, measured. Dashed tick = sealed pass bar 60%.</p>
+<p class="key mut">Whole lines fully right, measured. Dashed tick = sealed pass bar 60%. Seen pool is on the stricter answer sheets from 13 Dec (was 57.7%): the drop is form/tense word rules overruled by sense checks, not the reader.</p>
 
 <section class="card" id="pipeline" data-embeddable>
 <h2>Pipeline, success per part</h2>

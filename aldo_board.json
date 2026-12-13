@@ -1,25 +1,25 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T11:55:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202)",
+   "as_of": "2026-12-13T16:20:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c)",
    "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 204
+   "next_question": 211
   }
  ],
  "status": [
   {
    "id": "tuned",
-   "label": "Lines fully right, seen sets (pool)",
-   "pct": 58.2,
-   "n": 2084,
+   "label": "Lines fully right, seen pool (new sheet basis, Q207)",
+   "pct": 41.8,
+   "n": 1497,
    "of": 3582,
    "kind": "measured",
-   "set": "seen (sheets relabelled by Q198-Q201, overstates)",
+   "set": "seen, sentence stage, new sheet basis",
    "date": "2026-12-13",
-   "ref": "aldo-fault-catalogue: 2,091 after Q200, 2,084 after Q201 relabel"
+   "ref": "aldo 2ac1a8c; old basis 57.7% (2,066). New answer-sheet basis (Q207): sheet form/tense labels stand. Not a regression: 639 line-reads lost on form/tense only, where the code follows the word-only Q137/Q138 rules that fresh sense checks overruled on 480 values (Q210 open)."
   },
   {
    "id": "unseen_last",
@@ -86,13 +86,31 @@
    "set": "seen pool, one judge per stage",
    "date": "2026-12-13",
    "ref": "SHEET_CHECK.md; 20th-22nd 74-77%; reader right 18%"
+  },
+  {
+   "id": "final",
+   "label": "Final record right, all stages (omniscient answer sheet)",
+   "pct": 34.9,
+   "n": 1251,
+   "of": 3582,
+   "kind": "measured",
+   "set": "seen, new sheet basis",
+   "date": "2026-12-13",
+   "ref": "20th 50.0%, 21st 34.9%, 22nd 31.2%; old basis 49.5% (1,774). New answer-sheet basis (Q207): sheet form/tense labels stand. Not a regression: 639 line-reads lost on form/tense only, where the code follows the word-only Q137/Q138 rules that fresh sense checks overruled on 480 values (Q210 open)."
   }
  ],
  "work": [
   {
    "lane": "Waiting on Ben",
+   "item": "Form and tense by meaning (Q210)",
+   "detail": "Fresh sense checks overruled the word-only Q137/Q138 rules on 480 values; the code still follows those rules.",
+   "since": "2026-12-13",
+   "ref": "aldo 2ac1a8c"
+  },
+  {
+   "lane": "Waiting on Ben",
    "item": "Walk the fault list",
-   "detail": "742 exact faults; rule-adding paused until Ben goes through them. Q203 open (\"Same for me.\" stays a fragment).",
+   "detail": "742 exact faults; rule-adding paused while Ben goes through them. Q209 (main clause gives the main action) and Q210 (form/tense by meaning) open.",
    "since": "2026-12-12",
    "ref": "FAULTS_ALL.md"
   },
@@ -281,7 +299,7 @@
    "kind": "measured",
    "set": "unseen (22nd, first read)",
    "date": "2026-12-12",
-   "note": "20th 58.9%, 21st 44.3%. Seen pool 58.2%. If sheet/scorer faults are credited (SHEET_CHECK): 22nd 45.8%, 21st 54.7%. Lines the sheets are unsure of count as undetermined from 12-13."
+   "note": "20th 58.9%, 21st 44.3%. Seen pool 58.2%. If sheet/scorer faults are credited (SHEET_CHECK): 22nd 45.8%, 21st 54.7%. Lines the sheets are unsure of count as undetermined from 12-13. New sheet basis (Q207): 22nd now 31.2% (sentence stage), final omniscient record 31.2%. New answer-sheet basis (Q207): sheet form/tense labels stand. Not a regression: 639 line-reads lost on form/tense only, where the code follows the word-only Q137/Q138 rules that fresh sense checks overruled on 480 values (Q210 open)."
   },
   {
    "id": "ctx_reply",
@@ -798,6 +816,12 @@
    "stage": "Disassembler",
    "iteration": "Sheet check, rulings Q195-Q202, context service",
    "outcome": "Sheet right on 71% of failing fields; seen pool 58.2%; context reply link 74-81%."
+  },
+  {
+   "date": "2026-12-13",
+   "stage": "Disassembler",
+   "iteration": "Omniscient answer sheets (Q204-Q207)",
+   "outcome": "New sheet basis: seen 41.8%, final record 34.9%; drop = form/tense rules vs sense, not the reader."
   }
  ],
  "estimates": [
@@ -901,6 +925,42 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q207",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "The answer sheet's own form/tense label stands; the mechanical rule only flags."
+  },
+  {
+   "q": "Q206",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Every answer-sheet value is tagged with the stage that reveals it (line / before / after)."
+  },
+  {
+   "q": "Q205",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "\"you\" said but owner empty: the sheet names the person from the conversation."
+  },
+  {
+   "q": "Q204",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Bare order naming nobody: the listener owns the action."
+  },
+  {
+   "q": "Q203",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Several-word verbless answers (\"Same for me.\") stay fragments."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-13",
+   "tag": "DECIDED",
+   "what": "\"the answer sheet should never need to fill up in any way... the sheet is omniscient.\""
+  },
   {
    "q": "Q202",
    "date": "2026-12-13",
@@ -1233,6 +1293,40 @@
    "note": "lower is better",
    "date": "2026-12-08",
    "lower": true
+  }
+ ],
+ "sheetbasis": [
+  {
+   "set": "seen pool",
+   "old": 57.7,
+   "new": 41.8,
+   "final": 34.9,
+   "n_new": 1497,
+   "of": 3582
+  },
+  {
+   "set": "20th",
+   "old": 63.0,
+   "new": 50.0,
+   "final": 50.0,
+   "n_new": 96,
+   "of": 192
+  },
+  {
+   "set": "21st",
+   "old": 47.4,
+   "new": 37.0,
+   "final": 34.9,
+   "n_new": 71,
+   "of": 192
+  },
+  {
+   "set": "22nd",
+   "old": 40.1,
+   "new": 31.2,
+   "final": 31.2,
+   "n_new": 60,
+   "of": 192
   }
  ]
 }
