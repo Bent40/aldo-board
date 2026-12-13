@@ -1,47 +1,47 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T11:45:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md",
-   "reader_version": "Disassembler reader: brief v2.12 + rulings to Q176; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock (sentence split + locked text); default code chain incl. steps to µ",
+   "as_of": "2026-12-13T11:55:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202)",
+   "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 177
+   "next_question": 204
   }
  ],
  "status": [
   {
    "id": "tuned",
-   "label": "Lines fully right, tuned sets",
-   "pct": 57.1,
-   "n": 2046,
+   "label": "Lines fully right, seen sets (pool)",
+   "pct": 58.2,
+   "n": 2084,
    "of": 3582,
    "kind": "measured",
-   "set": "tuned (seen, overstates)",
-   "date": "2026-12-12",
-   "ref": "RESULT20 (word-class rules)"
+   "set": "seen (sheets relabelled by Q198-Q201, overstates)",
+   "date": "2026-12-13",
+   "ref": "aldo-fault-catalogue: 2,091 after Q200, 2,084 after Q201 relabel"
   },
   {
    "id": "unseen_last",
-   "label": "Lines fully right, newest unseen set (20th, S36/S37, ordinary talk)",
-   "pct": 58.9,
-   "n": 113,
+   "label": "Lines fully right, newest unseen set (22nd, S40/S41) when first scored",
+   "pct": 34.4,
+   "n": 66,
    "of": 192,
    "kind": "measured",
    "set": "unseen at scoring",
    "date": "2026-12-12",
-   "ref": "RESULT20.md; frozen code 57.3% (110)"
+   "ref": "RESULT22.md; 21st 44.3% (85), 20th 58.9% (113)"
   },
   {
    "id": "unseen_range",
-   "label": "Unseen rounds 17-19 after code fixes (low end)",
-   "pct": 45.8,
-   "n": 88,
+   "label": "Unseen first reads 20-22",
+   "pct": 34.4,
+   "n": 66,
    "of": 192,
    "kind": "measured",
    "set": "unseen",
    "date": "2026-12-12",
-   "ref": "17th 55.2%, 18th 51.6%, 19th 45.8%"
+   "ref": "20th 58.9%, 21st 44.3%, 22nd 34.4%; S41 hotel breakfast 20.8-29.2%"
   },
   {
    "id": "ceiling",
@@ -75,13 +75,52 @@
    "set": "practice",
    "date": "2026-12-07",
    "ref": "Q108; goal 75% rested"
+  },
+  {
+   "id": "sheetok",
+   "label": "Failing fields where the sheet (not the reader) is right",
+   "pct": 71.1,
+   "n": 2173,
+   "of": 3058,
+   "kind": "measured",
+   "set": "seen pool, one judge per stage",
+   "date": "2026-12-13",
+   "ref": "SHEET_CHECK.md; 20th-22nd 74-77%; reader right 18%"
   }
  ],
  "work": [
   {
+   "lane": "Waiting on Ben",
+   "item": "Walk the fault list",
+   "detail": "742 exact faults; rule-adding paused until Ben goes through them. Q203 open (\"Same for me.\" stays a fragment).",
+   "since": "2026-12-12",
+   "ref": "FAULTS_ALL.md"
+  },
+  {
    "lane": "In flight",
+   "item": "Context service",
+   "detail": "Standalone conversation context, phase 1 built behind a switch; reply link passes, addressee undetermined on 33 lines until sheets settle.",
+   "since": "2026-12-13",
+   "ref": "CONTEXT_FIX1_RESULT.md"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Sheet check",
+   "detail": "On failing fields the sheet is right 71%, the reader 18%; 11 sheet assumptions queued for Ben.",
+   "since": "2026-12-13",
+   "ref": "SHEET_CHECK.md"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Unseen rounds 21, 22",
+   "detail": "21st 44.3% (tie), 22nd 34.4% (+1.1 pts).",
+   "since": "2026-12-12",
+   "ref": "RESULT21.md, RESULT22.md"
+  },
+  {
+   "lane": "Done recently",
    "item": "Judge pass on owner and part target",
-   "detail": "Weakest fields on the 20th set (~83%), mostly reader wording.",
+   "detail": "Done on the 21st/22nd sets; then the full fault list (FAULTS_ALL.md).",
    "since": "2026-12-12",
    "ref": "RESULT20.md"
   },
@@ -94,15 +133,8 @@
   },
   {
    "lane": "Done recently",
-   "item": "Per-area rates on sets 17-19",
-   "detail": "Gap between sets comes from which sets rules were built from. Weak areas on the 19th: part target, owner, amounts, backward words. Step B clash with Q174 fixed (tuned 2,011 -> 2,016).",
-   "since": "2026-12-12",
-   "ref": "SPREAD_RESULT.md, aldo cff033d"
-  },
-  {
-   "lane": "In flight",
    "item": "Brief questions Q177-Q188",
-   "detail": "Twelve labelling-brief rulings queued, asked one at a time. Q177 next: cut a leading quantity word off a target (rec. yes 60%).",
+   "detail": "Asked and answered; queue now runs from Ben's fault-list walk (Q195-Q203).",
    "since": "2026-12-12",
    "ref": "BRIEF_QUEUE.md"
   },
@@ -182,34 +214,6 @@
    "detail": "Codex at its weekly limit until 13 Dec (17:19 PC time); blind cloud sessions stand in.",
    "since": "2026-12-11",
    "ref": "codex-set-generation"
-  },
-  {
-   "lane": "Done recently",
-   "item": "Q176 unsaid owner filled from the words",
-   "detail": "Step µ on; tuned 1,996 -> 2,011, 0 lost. Pushed.",
-   "since": "2026-12-12",
-   "ref": "aldo fd67d21"
-  },
-  {
-   "lane": "Done recently",
-   "item": "Q175 place after a verb's preposition",
-   "detail": "Step ¶ on; 7 sheet values relabelled.",
-   "since": "2026-12-12",
-   "ref": "aldo ee6313e"
-  },
-  {
-   "lane": "Done recently",
-   "item": "Label ceiling + pooled failures",
-   "detail": "Labellers agree 52.8%; 57% of failing reads have 2+ fault classes.",
-   "since": "2026-12-12",
-   "ref": "aldo 9f90352"
-  },
-  {
-   "lane": "Done recently",
-   "item": "Unseen rounds 17, 18, 19",
-   "detail": "17th PASS, 18th PASS, 19th no gain (code fixes stagnated).",
-   "since": "2026-12-12",
-   "ref": "RESULT18/19"
   }
  ],
  "arch": [
@@ -250,8 +254,8 @@
    "kind": "measured",
    "set": "unseen gain",
    "date": "2026-12-12",
-   "note": "Gain on unseen rounds: 17th +5.7 pts, 18th +6.3 pts, 19th +1.0 pt (scorer fix), 20th +1.6 pts (general rules, 57.3% -> 58.9%).",
-   "gain": 1.6
+   "note": "Gain on unseen first reads: 17th +5.7, 18th +6.3, 19th +1.0, 20th +1.6, 21st 0, 22nd +1.1 pts.",
+   "gain": 1.1
   },
   {
    "id": "scene",
@@ -271,13 +275,65 @@
    "group": "Reader (stage 1, active)",
    "part": "Whole record",
    "what": "Every field of every part right for the line.",
-   "pct": 58.9,
-   "n": 113,
+   "pct": 34.4,
+   "n": 66,
    "of": 192,
    "kind": "measured",
-   "set": "unseen (20th, ordinary talk)",
+   "set": "unseen (22nd, first read)",
    "date": "2026-12-12",
-   "note": "Tuned 57.1%. Label ceiling 52.8%. 19th set was 45.8% when first scored (different kind of set)."
+   "note": "20th 58.9%, 21st 44.3%. Seen pool 58.2%. If sheet/scorer faults are credited (SHEET_CHECK): 22nd 45.8%, 21st 54.7%. Lines the sheets are unsure of count as undetermined from 12-13."
+  },
+  {
+   "id": "ctx_reply",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Which line it replies to",
+   "what": "Code links each line to the earlier line it answers.",
+   "pct": 74.2,
+   "n": 89,
+   "of": 120,
+   "kind": "measured",
+   "set": "unseen (2nd fresh checked pair)",
+   "date": "2026-12-13",
+   "note": "1st fresh pair 80.8% (97 of 120). Bar 70%: pass both."
+  },
+  {
+   "id": "ctx_to",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Who a line is said to",
+   "what": "Addressee from names, replies and roles; conflicts kept, never overwritten.",
+   "pct": 88.5,
+   "n": 77,
+   "of": 87,
+   "kind": "measured",
+   "set": "unseen, sure lines only (2nd fresh pair)",
+   "date": "2026-12-13",
+   "note": "33 of 120 lines undetermined (sheets unsure). Step A 86.2% (75). Q202 now settles group lines."
+  },
+  {
+   "id": "ctx_refs",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Backward words",
+   "what": "it/that/those resolved from the kept conversation.",
+   "pct": 40.0,
+   "n": 18,
+   "of": 45,
+   "kind": "measured",
+   "set": "unseen (2nd fresh pair)",
+   "date": "2026-12-13",
+   "note": "1st pair 24.2% (16 of 66). Bar 35%."
+  },
+  {
+   "id": "ctx_fill",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Dropped-word fills",
+   "what": "Fill a left-out owner/target from context.",
+   "pct": 38.1,
+   "n": 8,
+   "of": 21,
+   "kind": "measured",
+   "set": "unseen (2nd fresh pair), precision",
+   "date": "2026-12-13",
+   "note": "Recall 8 of 65. Bar 70% precision: fail."
   },
   {
    "id": "state",
@@ -598,6 +654,28 @@
    "of": 192,
    "result": "PASS",
    "note": "General rules on word classes; 3 won, 0 lost. Ordinary-talk set, not like-for-like with 17-19."
+  },
+  {
+   "round": "21st",
+   "date": "2026-12-12",
+   "sets": "S38/S39",
+   "before": 44.3,
+   "after": 44.3,
+   "n": 85,
+   "of": 192,
+   "result": "no gain",
+   "note": "Tie A vs P; general rules GEN/GEN2 failed (-1 / tie)."
+  },
+  {
+   "round": "22nd",
+   "date": "2026-12-12",
+   "sets": "S40/S41",
+   "before": 33.3,
+   "after": 34.4,
+   "n": 66,
+   "of": 192,
+   "result": "PASS",
+   "note": "Widened tense rule +2, 0 lost. S41 low: 98 of 126 failing reads = code (rules the brief states)."
   }
  ],
  "history": [
@@ -708,6 +786,18 @@
    "stage": "Disassembler",
    "iteration": "20th unseen round (general rules)",
    "outcome": "58.9% (113 of 192), 0 lost; tuned 2,046 of 3,582."
+  },
+  {
+   "date": "2026-12-12",
+   "stage": "Disassembler",
+   "iteration": "21st/22nd unseen rounds + fault list",
+   "outcome": "44.3% and 34.4% first reads; 742 exact faults listed; rule-adding paused."
+  },
+  {
+   "date": "2026-12-13",
+   "stage": "Disassembler",
+   "iteration": "Sheet check, rulings Q195-Q202, context service",
+   "outcome": "Sheet right on 71% of failing fields; seen pool 58.2%; context reply link 74-81%."
   }
  ],
  "estimates": [
@@ -811,6 +901,72 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q202",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Unnamed line in a group is said to the one person expected to take it up; everyone only when words show it."
+  },
+  {
+   "q": "Q201",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "One-word self-description (\"Ready.\") = be X by speaker; picks (\"Single.\") stay fragments."
+  },
+  {
+   "q": "Q200",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "This-or-that question = open question."
+  },
+  {
+   "q": "Q199",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "No question word = yes/no question."
+  },
+  {
+   "q": "Q198",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Dropped \"I\": the speaker owns the action; sheets relabelled."
+  },
+  {
+   "q": "Q197",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Build context service phase 1 behind a switch, no training."
+  },
+  {
+   "q": "Q196",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Context is its own standalone part; design first."
+  },
+  {
+   "q": "Q195",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Measure one dropped-owner rule (stays off: 12 won, 25 lost)."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-13",
+   "tag": "DECIDED",
+   "what": "\"The sheets arent sure and thus we dont know if the state is correct\" -> unsure lines reported as undetermined."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-13",
+   "tag": "DECIDED",
+   "what": "\"use new sheets, and check them to see they are 100% correct on their read\""
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-12",
+   "tag": "DECIDED",
+   "what": "\"I feel like we're just making word lists again\" -> rule-adding paused for the fault list."
+  },
   {
    "q": "Q176",
    "date": "2026-12-12",
@@ -1043,11 +1199,11 @@
  "tgtnum": [
   {
    "target": "Reader: unseen whole lines",
-   "now": 58.9,
+   "now": 34.4,
    "bar": 60,
    "max": 100,
    "unit": "%",
-   "note": "sealed bar, TRAIN_PLAN (Q114); now = 20th unseen set",
+   "note": "sealed bar, TRAIN_PLAN (Q114); now = 22nd unseen first read",
    "date": "2026-12-12"
   },
   {
