@@ -1,25 +1,25 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T16:55:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md",
+   "as_of": "2026-12-13T19:25:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md; coordinator note 12-13 19:15 (aldo fb50cce), CONTEXT_PAIR6_RESULT.md, FAULTS_ALL.md (813 faults)",
    "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 214
+   "next_question": 220
   }
  ],
  "status": [
   {
    "id": "tuned",
    "label": "Lines fully right, seen pool (new sheet basis, Q207)",
-   "pct": 46.1,
-   "n": 1650,
+   "pct": 43.6,
+   "n": 1563,
    "of": 3582,
    "kind": "measured",
    "set": "seen, sentence stage, new sheet basis",
    "date": "2026-12-13",
-   "ref": "aldo 3eaff81 after Q209-Q211 (was 41.8% after Q207; 57.7% on the old sheets). Answer sheets now omniscient and sense-checked."
+   "ref": "aldo fb50cce after Q212-Q219 (answer sheets completed; scorer now counts action order). All sets seen."
   },
   {
    "id": "unseen_last",
@@ -90,29 +90,29 @@
   {
    "id": "final",
    "label": "Final record right, all stages (omniscient answer sheet)",
-   "pct": 38.9,
-   "n": 1394,
+   "pct": 33.8,
+   "n": 1211,
    "of": 3582,
    "kind": "measured",
    "set": "seen, new sheet basis",
    "date": "2026-12-13",
-   "ref": "20th 53.1%, 21st 37.5%, 22nd 31.8% (aldo 3eaff81, all sets seen)."
+   "ref": "20th 86, 21st 66, 22nd 57 (aldo 7a638c9, before Q219 scoring change). All sets seen."
   }
  ],
  "work": [
   {
-   "lane": "Waiting on Ben",
-   "item": "Bare numbers read from the conversation (Q212)",
-   "detail": "What a bare number counts, taken from the conversation.",
+   "lane": "Done recently",
+   "item": "Trained backward-word ranker (Q213)",
+   "detail": "40.4% vs 21.2% on a fresh pair; bar 50% not met, stays off. Next idea: a topic feature.",
    "since": "2026-12-13",
-   "ref": "disassembler thread"
+   "ref": "CONTEXT_PAIR6_RESULT.md"
   },
   {
-   "lane": "Waiting on Ben",
-   "item": "Small trained ranker for backward words (Q213)",
-   "detail": "Asked after Q212. The hand-weighted ranker failed on a fresh pair.",
+   "lane": "Done recently",
+   "item": "Answer-sheet conventions Q212-Q219",
+   "detail": "Queue of sheet conventions emptied; answer sheets now hold the full value in the reader's format.",
    "since": "2026-12-13",
-   "ref": "CONTEXT_PAIR5_RESULT.md"
+   "ref": "aldo fb50cce"
   },
   {
    "lane": "Done recently",
@@ -124,7 +124,7 @@
   {
    "lane": "Waiting on Ben",
    "item": "Walk the fault list",
-   "detail": "742 exact faults, worked through one ruling at a time (Q195-Q211 so far).",
+   "detail": "New list on the completed answer sheets: 813 exact faults; tense on 754 line-reads, form on 557. Ben goes through them from fault 2; rule-adding paused.",
    "since": "2026-12-12",
    "ref": "FAULTS_ALL.md"
   },
@@ -333,26 +333,26 @@
    "group": "Context service (standalone, phase 1)",
    "part": "Who a line is said to",
    "what": "Addressee from names, replies and roles; conflicts kept, never overwritten.",
-   "pct": 79.3,
-   "n": 92,
-   "of": 116,
+   "pct": 76.9,
+   "n": 90,
+   "of": 117,
    "kind": "measured",
-   "set": "unseen, sure lines (5th pair, forward)",
+   "set": "unseen, sure lines (6th pair, forward)",
    "date": "2026-12-13",
-   "note": "Equal to the simple step on pair 5; pair 4 beat it by 7 lines (82.4% vs 76.5%). Unsure lines counted as undetermined."
+   "note": "Simple step 84 of 117. Backward stage 82.9% (92 of 111) vs 80. Unsure lines counted as undetermined."
   },
   {
    "id": "ctx_refs",
    "group": "Context service (standalone, phase 1)",
    "part": "Backward words",
    "what": "it/that/those resolved from the kept conversation.",
-   "pct": 39.3,
-   "n": 24,
-   "of": 61,
+   "pct": 40.4,
+   "n": 21,
+   "of": 52,
    "kind": "measured",
-   "set": "unseen, sure words (5th pair, nearest-noun search)",
+   "set": "unseen, sure words (6th pair, trained ranker)",
    "date": "2026-12-13",
-   "note": "Salience ranker (Q208) scored 32.8% and stays off; its seen gain was tuning. Main gap: things named many lines back that stay the topic."
+   "note": "Old search 21.2% (11 of 52) on the same pair; bar 50% not met, ranker stays off. 5th pair: old search 39.3%."
   },
   {
    "id": "ctx_fill",
@@ -842,6 +842,12 @@
    "stage": "Disassembler",
    "iteration": "Meaning-based form/tense, main clause (Q209-Q211); ranker test",
    "outcome": "Seen 46.1%, final record 38.9%; backward-word ranker failed on a fresh pair."
+  },
+  {
+   "date": "2026-12-13",
+   "stage": "Disassembler",
+   "iteration": "Answer-sheet conventions Q212-Q219; trained ranker",
+   "outcome": "Seen 43.6% on completed sheets; 813 faults listed (tense and form lead); ranker stays off."
   }
  ],
  "estimates": [
@@ -945,6 +951,60 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q219",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Scoring counts action order: the reader's first action must match the main action."
+  },
+  {
+   "q": "Q218",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "A pointing word before a noun (\"that brake\") is also a backward word; the noun stays the target."
+  },
+  {
+   "q": "Q217",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Verbless \"And X?\" stays an open question."
+  },
+  {
+   "q": "Q216",
+   "date": "2026-12-13",
+   "tag": "DECIDED",
+   "what": "\"let\": \"It should act on the inner verb or on the previous action mentioned. that a participant is doing\""
+  },
+  {
+   "q": "Q215",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "A third-person doer stays the part target."
+  },
+  {
+   "q": "Q214",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "A time given or picked (\"Give me five minutes\") is also the action's target."
+  },
+  {
+   "q": "Q213",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Train a small ranker for backward words. Result: 40.4% vs 21.2% old search, bar 50% not met; stays off."
+  },
+  {
+   "q": "Q212",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "A bare number's kind and unit come from the conversation."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-13",
+   "tag": "DECIDED",
+   "what": "\"You have been asking me basically if the sheet should return in the format the reader should. Which the answer to is yes.\""
+  },
   {
    "q": "Q211",
    "date": "2026-12-13",
@@ -1343,33 +1403,33 @@
   {
    "set": "seen pool",
    "old": 57.7,
-   "new": 46.1,
-   "final": 38.9,
-   "n_new": 1650,
+   "new": 43.6,
+   "final": 33.8,
+   "n_new": 1563,
    "of": 3582
   },
   {
    "set": "20th",
    "old": 63.0,
-   "new": 53.1,
-   "final": 53.1,
-   "n_new": 102,
+   "new": 46.4,
+   "final": 44.8,
+   "n_new": 89,
    "of": 192
   },
   {
    "set": "21st",
    "old": 47.4,
-   "new": 39.6,
-   "final": 37.5,
-   "n_new": 76,
+   "new": 37.5,
+   "final": 34.4,
+   "n_new": 72,
    "of": 192
   },
   {
    "set": "22nd",
    "old": 40.1,
-   "new": 32.8,
-   "final": 31.8,
-   "n_new": 63,
+   "new": 30.7,
+   "final": 29.7,
+   "n_new": 59,
    "of": 192
   }
  ]
