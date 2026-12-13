@@ -1,12 +1,12 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T19:25:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md; coordinator note 12-13 19:15 (aldo fb50cce), CONTEXT_PAIR6_RESULT.md, FAULTS_ALL.md (813 faults)",
+   "as_of": "2026-12-13T21:30:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md; coordinator note 12-13 19:15 (aldo fb50cce), CONTEXT_PAIR6_RESULT.md, FAULTS_ALL.md (813 faults); coordinator note 12-13 21:24 (Q220 topic result, frozen 4297337)",
    "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 220
+   "next_question": 221
   }
  ],
  "status": [
@@ -100,6 +100,13 @@
   }
  ],
  "work": [
+  {
+   "lane": "Done recently",
+   "item": "Topic of the scene (Q220)",
+   "detail": "51.4% vs 33.0% for the old estimate on a fresh pair; now on by default.",
+   "since": "2026-12-13",
+   "ref": "context thread, frozen 4297337"
+  },
   {
    "lane": "Done recently",
    "item": "Trained backward-word ranker (Q213)",
@@ -333,13 +340,26 @@
    "group": "Context service (standalone, phase 1)",
    "part": "Who a line is said to",
    "what": "Addressee from names, replies and roles; conflicts kept, never overwritten.",
-   "pct": 76.9,
-   "n": 90,
-   "of": 117,
+   "pct": 78.4,
+   "n": 87,
+   "of": 111,
    "kind": "measured",
-   "set": "unseen, sure lines (6th pair, forward)",
+   "set": "unseen, sure lines (7th pair, forward)",
    "date": "2026-12-13",
-   "note": "Simple step 84 of 117. Backward stage 82.9% (92 of 111) vs 80. Unsure lines counted as undetermined."
+   "note": "Simple step 81 of 111. Backward stage 83.6% (92 of 110) vs 82. Unsure lines counted as undetermined."
+  },
+  {
+   "id": "ctx_topic",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Topic of the scene",
+   "what": "Scene-wide estimate of what the talk is about.",
+   "pct": 51.4,
+   "n": 56,
+   "of": 109,
+   "kind": "measured",
+   "set": "unseen, sure lines (7th pair)",
+   "date": "2026-12-13",
+   "note": "Old estimate 33.0% (36 of 109); both bars pass, now on by default. 11 lines undetermined."
   },
   {
    "id": "ctx_refs",
@@ -848,6 +868,12 @@
    "stage": "Disassembler",
    "iteration": "Answer-sheet conventions Q212-Q219; trained ranker",
    "outcome": "Seen 43.6% on completed sheets; 813 faults listed (tense and form lead); ranker stays off."
+  },
+  {
+   "date": "2026-12-13",
+   "stage": "Disassembler",
+   "iteration": "Context: scene topic (Q220)",
+   "outcome": "Topic right 51.4% vs 33.0% on a fresh pair; on by default."
   }
  ],
  "estimates": [
@@ -951,6 +977,12 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q220",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Scene-wide topic estimate. Result: 51.4% vs 33.0% on a fresh pair; on by default."
+  },
   {
    "q": "Q219",
    "date": "2026-12-13",
