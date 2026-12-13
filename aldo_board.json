@@ -1,25 +1,25 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T16:20:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c)",
+   "as_of": "2026-12-13T16:55:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md",
    "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 211
+   "next_question": 214
   }
  ],
  "status": [
   {
    "id": "tuned",
    "label": "Lines fully right, seen pool (new sheet basis, Q207)",
-   "pct": 41.8,
-   "n": 1497,
+   "pct": 46.1,
+   "n": 1650,
    "of": 3582,
    "kind": "measured",
    "set": "seen, sentence stage, new sheet basis",
    "date": "2026-12-13",
-   "ref": "aldo 2ac1a8c; old basis 57.7% (2,066). New answer-sheet basis (Q207): sheet form/tense labels stand. Not a regression: 639 line-reads lost on form/tense only, where the code follows the word-only Q137/Q138 rules that fresh sense checks overruled on 480 values (Q210 open)."
+   "ref": "aldo 3eaff81 after Q209-Q211 (was 41.8% after Q207; 57.7% on the old sheets). Answer sheets now omniscient and sense-checked."
   },
   {
    "id": "unseen_last",
@@ -90,27 +90,41 @@
   {
    "id": "final",
    "label": "Final record right, all stages (omniscient answer sheet)",
-   "pct": 34.9,
-   "n": 1251,
+   "pct": 38.9,
+   "n": 1394,
    "of": 3582,
    "kind": "measured",
    "set": "seen, new sheet basis",
    "date": "2026-12-13",
-   "ref": "20th 50.0%, 21st 34.9%, 22nd 31.2%; old basis 49.5% (1,774). New answer-sheet basis (Q207): sheet form/tense labels stand. Not a regression: 639 line-reads lost on form/tense only, where the code follows the word-only Q137/Q138 rules that fresh sense checks overruled on 480 values (Q210 open)."
+   "ref": "20th 53.1%, 21st 37.5%, 22nd 31.8% (aldo 3eaff81, all sets seen)."
   }
  ],
  "work": [
   {
    "lane": "Waiting on Ben",
-   "item": "Form and tense by meaning (Q210)",
-   "detail": "Fresh sense checks overruled the word-only Q137/Q138 rules on 480 values; the code still follows those rules.",
+   "item": "Bare numbers read from the conversation (Q212)",
+   "detail": "What a bare number counts, taken from the conversation.",
    "since": "2026-12-13",
-   "ref": "aldo 2ac1a8c"
+   "ref": "disassembler thread"
+  },
+  {
+   "lane": "Waiting on Ben",
+   "item": "Small trained ranker for backward words (Q213)",
+   "detail": "Asked after Q212. The hand-weighted ranker failed on a fresh pair.",
+   "since": "2026-12-13",
+   "ref": "CONTEXT_PAIR5_RESULT.md"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Form and tense by meaning (Q210)",
+   "detail": "Seen pool 41.8% -> 46.1% after Q209-Q211.",
+   "since": "2026-12-13",
+   "ref": "aldo 3eaff81"
   },
   {
    "lane": "Waiting on Ben",
    "item": "Walk the fault list",
-   "detail": "742 exact faults; rule-adding paused while Ben goes through them. Q209 (main clause gives the main action) and Q210 (form/tense by meaning) open.",
+   "detail": "742 exact faults, worked through one ruling at a time (Q195-Q211 so far).",
    "since": "2026-12-12",
    "ref": "FAULTS_ALL.md"
   },
@@ -306,52 +320,52 @@
    "group": "Context service (standalone, phase 1)",
    "part": "Which line it replies to",
    "what": "Code links each line to the earlier line it answers.",
-   "pct": 74.2,
-   "n": 89,
+   "pct": 78.3,
+   "n": 94,
    "of": 120,
    "kind": "measured",
-   "set": "unseen (2nd fresh checked pair)",
+   "set": "unseen (5th fresh pair)",
    "date": "2026-12-13",
-   "note": "1st fresh pair 80.8% (97 of 120). Bar 70%: pass both."
+   "note": "Earlier pairs 80.8%, 74.2%, 84.2%. Bar 70%: pass on all four."
   },
   {
    "id": "ctx_to",
    "group": "Context service (standalone, phase 1)",
    "part": "Who a line is said to",
    "what": "Addressee from names, replies and roles; conflicts kept, never overwritten.",
-   "pct": 88.5,
-   "n": 77,
-   "of": 87,
+   "pct": 79.3,
+   "n": 92,
+   "of": 116,
    "kind": "measured",
-   "set": "unseen, sure lines only (2nd fresh pair)",
+   "set": "unseen, sure lines (5th pair, forward)",
    "date": "2026-12-13",
-   "note": "33 of 120 lines undetermined (sheets unsure). Step A 86.2% (75). Q202 now settles group lines."
+   "note": "Equal to the simple step on pair 5; pair 4 beat it by 7 lines (82.4% vs 76.5%). Unsure lines counted as undetermined."
   },
   {
    "id": "ctx_refs",
    "group": "Context service (standalone, phase 1)",
    "part": "Backward words",
    "what": "it/that/those resolved from the kept conversation.",
-   "pct": 40.0,
-   "n": 18,
-   "of": 45,
+   "pct": 39.3,
+   "n": 24,
+   "of": 61,
    "kind": "measured",
-   "set": "unseen (2nd fresh pair)",
+   "set": "unseen, sure words (5th pair, nearest-noun search)",
    "date": "2026-12-13",
-   "note": "1st pair 24.2% (16 of 66). Bar 35%."
+   "note": "Salience ranker (Q208) scored 32.8% and stays off; its seen gain was tuning. Main gap: things named many lines back that stay the topic."
   },
   {
    "id": "ctx_fill",
    "group": "Context service (standalone, phase 1)",
    "part": "Dropped-word fills",
    "what": "Fill a left-out owner/target from context.",
-   "pct": 38.1,
-   "n": 8,
-   "of": 21,
+   "pct": 55.2,
+   "n": 16,
+   "of": 29,
    "kind": "measured",
-   "set": "unseen (2nd fresh pair), precision",
+   "set": "unseen (5th pair), precision",
    "date": "2026-12-13",
-   "note": "Recall 8 of 65. Bar 70% precision: fail."
+   "note": "Ranker 63.6% (14 of 22). Bar 70%: not met."
   },
   {
    "id": "state",
@@ -822,6 +836,12 @@
    "stage": "Disassembler",
    "iteration": "Omniscient answer sheets (Q204-Q207)",
    "outcome": "New sheet basis: seen 41.8%, final record 34.9%; drop = form/tense rules vs sense, not the reader."
+  },
+  {
+   "date": "2026-12-13",
+   "stage": "Disassembler",
+   "iteration": "Meaning-based form/tense, main clause (Q209-Q211); ranker test",
+   "outcome": "Seen 46.1%, final record 38.9%; backward-word ranker failed on a fresh pair."
   }
  ],
  "estimates": [
@@ -925,6 +945,30 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q211",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "someone/anyone as subject: the answer sheet names who it turns out to be."
+  },
+  {
+   "q": "Q210",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Form and tense by meaning, replacing the word-only rules."
+  },
+  {
+   "q": "Q209",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "The main action comes from the main clause, not a side clause."
+  },
+  {
+   "q": "Q208",
+   "date": "2026-12-13",
+   "tag": "AGREED",
+   "what": "Build and test a salience ranker for backward words. Result: failed all three bars on a fresh pair; switched off."
+  },
   {
    "q": "Q207",
    "date": "2026-12-13",
@@ -1299,33 +1343,33 @@
   {
    "set": "seen pool",
    "old": 57.7,
-   "new": 41.8,
-   "final": 34.9,
-   "n_new": 1497,
+   "new": 46.1,
+   "final": 38.9,
+   "n_new": 1650,
    "of": 3582
   },
   {
    "set": "20th",
    "old": 63.0,
-   "new": 50.0,
-   "final": 50.0,
-   "n_new": 96,
+   "new": 53.1,
+   "final": 53.1,
+   "n_new": 102,
    "of": 192
   },
   {
    "set": "21st",
    "old": 47.4,
-   "new": 37.0,
-   "final": 34.9,
-   "n_new": 71,
+   "new": 39.6,
+   "final": 37.5,
+   "n_new": 76,
    "of": 192
   },
   {
    "set": "22nd",
    "old": 40.1,
-   "new": 31.2,
-   "final": 31.2,
-   "n_new": 60,
+   "new": 32.8,
+   "final": 31.8,
+   "n_new": 63,
    "of": 192
   }
  ]
