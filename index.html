@@ -5,6 +5,7 @@
 :root{--cds-surface-popover:#fff;--cds-border:#ccc;--cds-shadow-popover:0 2px 8px #0003;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif}
 body{margin:0 auto;padding:16px;max-width:1200px;background:var(--color-bg)}
 @media (prefers-color-scheme:dark){:root{--color-fg:#eee;--color-fg-muted:#aaa;--color-bg:#16181c;--color-panel:#1e2126;--color-border-line:#33373e;--cds-chart-grid:#2c3036;--cds-chart-axis:#666;--cds-chart-muted:#5a5f66;--cds-text-secondary:#aaa;--cds-surface-popover:#24272d;--cds-border:#444}}
+.intro{max-width:820px;color:var(--color-fg);font-size:14px;line-height:1.5;margin:8px 0 4px}.intro p{margin:6px 0}
 </style>
 <link rel="stylesheet" href="board.css">
 <script src="d3.min.js"></script>
@@ -25,6 +26,10 @@ window.addEventListener('DOMContentLoaded',()=>{load(true);setInterval(()=>{if(!
 <div class="ab">
 <header class="hd"><h1 id="top">Aldo</h1><span class="mut">as of <span data-draw="asof" data-source="meta" data-field="as_of" data-row="0">—</span> · stage 1: the reader</span></header>
 
+<section class="intro">
+<p><b>Aldo</b> is a personal research project in game character AI: characters that understand what a player says, decide what to do with the game's own rules, and only then put the answer into words. The aim is to run on an ordinary CPU with as little language model as possible, and to hold up on characters and lines the system has never seen.</p>
+<p>The current stage is the <b>reader</b>: a small fine-tuned model plus a chain of code rules that break each sentence into one fixed record (who speaks, to whom, what action, by whom, on what, when, how many). Every figure below is measured. <b>Unseen</b> means the sets were written and labelled blind and scored once, before any rule was tuned on them. <b>Seen</b> figures overstate. Q-numbers are design decisions, recorded as they were made.</p>
+</section>
 <div class="gauges" id="gauges">
 <div class="g" id="g-unseen" data-embeddable><div class="ring" data-draw="ring" data-k="unseen_last" data-source="status" data-field="pct" data-where="id=unseen_last"></div><b>Unseen</b><span class="mut">newest set</span></div>
 <div class="g" id="g-tuned" data-embeddable><div class="ring" data-draw="ring" data-k="tuned" data-source="status" data-field="pct" data-where="id=tuned"></div><b>Tuned</b><span class="mut">seen sets</span></div>
