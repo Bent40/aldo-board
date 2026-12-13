@@ -15,7 +15,9 @@ window.dash={colors:['#3b6fd8'],loader:(id,o)=>{L[id]=o.fn;},
  data:(id)=>{if(ERR)return{status:'error'};if(!RAW)return{status:'loading'};try{return{status:'ok',data:L[id]({answer:RAW})};}catch(e){return{status:'error'};}},
  draw:(n,fn)=>D.push([n,fn])};
 const run=()=>D.forEach(([n,fn])=>document.querySelectorAll('[data-draw="'+n+'"]').forEach((el)=>{try{fn(el);}catch(e){console.error(n,e);}}));
-window.addEventListener('DOMContentLoaded',()=>{fetch('aldo_board.json',{cache:'no-store'}).then((r)=>r.json()).then((j)=>{RAW=j;run();}).catch(()=>{ERR=1;run();});
+let LAST='';const POLL=60000;// re-check the data file every 60 s; redraw only when it changed
+const load=(first)=>fetch('aldo_board.json',{cache:'no-store'}).then((r)=>r.text()).then((t)=>{if(t===LAST)return;LAST=t;RAW=JSON.parse(t);ERR=null;run();}).catch(()=>{if(first){ERR=1;run();}});
+window.addEventListener('DOMContentLoaded',()=>{load(true);setInterval(()=>{if(!document.hidden)load(false);},POLL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false);});
  let t;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(run,150);});});})();
 </script>
 <script src="board.js"></script>
