@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldo project board</title>
+<style>:root{--color-fg:#111;--color-fg-muted:#666;--color-bg:#fff;--color-panel:#fafafa;--color-border-line:#ddd;--color-ok:#1a7f37;--color-warn:#b26a00;--color-bad:#c62828;--font-anthropic-sans:sans-serif;--font-anthropic-serif:serif;--cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:18px;--cds-font-size-title:28px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-gap-xl:24px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;--cds-chart-grid:#eee;--cds-chart-axis:#999;--cds-chart-muted:#bbb;--cds-text-secondary:#666}
+:root{--cds-surface-popover:#fff;--cds-border:#ccc;--cds-shadow-popover:0 2px 8px #0003;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif}
+body{margin:0 auto;padding:16px;max-width:1200px;background:var(--color-bg)}
+@media (prefers-color-scheme:dark){:root{--color-fg:#eee;--color-fg-muted:#aaa;--color-bg:#16181c;--color-panel:#1e2126;--color-border-line:#33373e;--cds-chart-grid:#2c3036;--cds-chart-axis:#666;--cds-chart-muted:#5a5f66;--cds-text-secondary:#aaa;--cds-surface-popover:#24272d;--cds-border:#444}}
+</style>
+<link rel="stylesheet" href="board.css">
+<script src="d3.min.js"></script>
+<script>
+// Small stand-in for the artifact viewer's dash API: loads aldo_board.json once, then runs every draw.
+(function(){const L={},D=[];let RAW=null,ERR=null;
+window.dash={colors:['#3b6fd8'],loader:(id,o)=>{L[id]=o.fn;},
+ data:(id)=>{if(ERR)return{status:'error'};if(!RAW)return{status:'loading'};try{return{status:'ok',data:L[id]({answer:RAW})};}catch(e){return{status:'error'};}},
+ draw:(n,fn)=>D.push([n,fn])};
+const run=()=>D.forEach(([n,fn])=>document.querySelectorAll('[data-draw="'+n+'"]').forEach((el)=>{try{fn(el);}catch(e){console.error(n,e);}}));
+window.addEventListener('DOMContentLoaded',()=>{fetch('aldo_board.json',{cache:'no-store'}).then((r)=>r.json()).then((j)=>{RAW=j;run();}).catch(()=>{ERR=1;run();});
+ let t;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(run,150);});});})();
+</script>
+<script src="board.js"></script>
+</head><body>
+<div class="ab">
+<header class="hd"><h1 id="top">Aldo</h1><span class="mut">as of <span data-draw="asof" data-source="meta" data-field="as_of" data-row="0">—</span> · stage 1: the reader</span></header>
+
+<div class="gauges" id="gauges">
+<div class="g" id="g-unseen" data-embeddable><div class="ring" data-draw="ring" data-k="unseen_last" data-source="status" data-field="pct" data-where="id=unseen_last"></div><b>Unseen</b><span class="mut">newest set</span></div>
+<div class="g" id="g-tuned" data-embeddable><div class="ring" data-draw="ring" data-k="tuned" data-source="status" data-field="pct" data-where="id=tuned"></div><b>Tuned</b><span class="mut">seen sets</span></div>
+<div class="g" id="g-ceiling" data-embeddable><div class="ring" data-draw="ring" data-k="ceiling" data-source="status" data-field="pct" data-where="id=ceiling"></div><b>Label ceiling</b><span class="mut">labellers agree</span></div>
+<div class="g" id="g-conv" data-embeddable><div class="ring" data-draw="ring" data-k="conv" data-source="status" data-field="pct" data-where="id=conv"></div><b>Conversations</b><span class="mut">unseen</span></div>
+<div class="g" id="g-stay" data-embeddable><div class="ring" data-draw="ring" data-k="stay" data-source="status" data-field="pct" data-where="id=stay"></div><b>Old engine</b><span class="mut">topic held</span></div>
+</div>
+<p class="key mut">Whole lines fully right, measured. Dashed tick = sealed pass bar 60%.</p>
+
+<section class="card" id="pipeline" data-embeddable>
+<h2>Pipeline, success per part</h2>
+<div class="chart" data-draw="pipe" data-source="arch"></div>
+<p class="key mut"><i class="sw ok"></i>≥90% <i class="sw mid"></i>60–90% <i class="sw lo"></i>&lt;60% <i class="sw un"></i>unmeasured · hover a part for detail</p>
+</section>
+
+<section class="card" id="board">
+<h2>Workboard</h2>
+<div class="lanes">
+<div class="lane wait"><h3><span class="n" data-draw="lanecnt" data-lane="Waiting on Ben">—</span>Waiting on Ben</h3><div data-draw="lane" data-lane="Waiting on Ben" data-source="work"></div></div>
+<div class="lane fly"><h3><span class="n" data-draw="lanecnt" data-lane="In flight">—</span>In flight</h3><div data-draw="lane" data-lane="In flight" data-source="work"></div></div>
+<div class="lane blk"><h3><span class="n" data-draw="lanecnt" data-lane="Blocked (not Ben)">—</span>Blocked</h3><div data-draw="lane" data-lane="Blocked (not Ben)" data-source="work"></div></div>
+<div class="lane park"><h3><span class="n" data-draw="lanecnt" data-lane="Parked">—</span>Parked</h3><div data-draw="lane" data-lane="Parked" data-source="work"></div></div>
+<div class="lane done"><h3><span class="n" data-draw="lanecnt" data-lane="Done recently">—</span>Done</h3><div data-draw="lane" data-lane="Done recently" data-source="work"></div></div>
+</div>
+<p class="key mut">Tap a card for detail.</p>
+</section>
+
+<div class="two">
+<section class="card" id="heat" data-embeddable>
+<h2>Success per area</h2>
+<div class="chart" data-draw="heat" data-source="areaset"></div>
+<p class="key mut">% right per field on the three newest sets</p>
+</section>
+<section class="card" id="fields" data-embeddable>
+<h2>Reader fields, 10 unseen sets</h2>
+<div class="chart" data-draw="fields" data-source="fields"></div>
+</section>
+</div>
+
+<section class="card" id="rounds" data-embeddable>
+<h2>Unseen rounds</h2>
+<div class="chart tall" data-draw="rounds" data-source="rounds"></div>
+<p class="key mut"><i class="sw gr"></i>before the round's fixes <i class="sw ac"></i>after · % of lines fully right</p>
+</section>
+
+<div class="two">
+<section class="card" id="spread" data-embeddable>
+<h2>Which rules carry over</h2>
+<div class="chart" data-draw="spread" data-source="spread"></div>
+<p class="key mut">lines each rule group adds, per set</p>
+</section>
+<section class="card" id="causes" data-embeddable>
+<h2>Why lines still fail</h2>
+<div class="chart" data-draw="causes" data-source="areas"></div>
+<p class="key mut">main cause, 90 failing reads, 16th set</p>
+</section>
+</div>
+
+<div class="two">
+<section class="card" id="targets" data-embeddable>
+<h2>Distance to targets</h2>
+<div class="chart" data-draw="targets" data-source="tgtnum"></div>
+<p class="key mut">bar = now · tick = target</p>
+</section>
+<section class="card" id="estimates" data-embeddable>
+<h2>Estimates vs measured</h2>
+<div class="chart" data-draw="est" data-source="estnum"></div>
+<p class="key mut">band = estimate range · dot = measured</p>
+</section>
+</div>
+
+<section class="card" id="timeline" data-embeddable>
+<h2>Timeline</h2>
+<div class="chart" data-draw="timeline" data-source="history"></div>
+<p class="key mut"><i class="sw s1"></i>move reader <i class="sw s2"></i>engine / transfer <i class="sw s3"></i>disassembler · hover a dot</p>
+</section>
+
+<section class="card" id="decisions">
+<h2>Decisions</h2>
+<div data-draw="tagcount" data-source="decisions" class="tags">—</div>
+<details><summary>Show the list</summary><div class="tw"><table data-source="decisions" data-row-key="q,date,what"><thead><tr><th data-field="q">Q</th><th data-field="tag">Tag</th><th data-field="what">What</th></tr></thead><tbody data-draw="decisions"></tbody></table></div></details>
+</section>
+
+<details class="foot"><summary>Version and sources</summary>
+<p><b>Reader:</b> <span data-draw="metaf" data-f="reader_version" data-source="meta" data-field="reader_version" data-row="0">—</span></p>
+<p><b>Engine:</b> <span data-draw="metaf" data-f="engine_version" data-source="meta" data-field="engine_version" data-row="0">—</span></p>
+<p><b>From:</b> <span data-draw="metaf" data-f="compiled_from" data-source="meta" data-field="compiled_from" data-row="0">—</span></p>
+<p>All numbers come from one file, aldo_board.json; updating it refreshes the page.</p>
+</details>
+</div>
+
+<p class="mut" style="margin-top:24px">Charts drawn with d3 (ISC licence). Data: aldo_board.json.</p>
+</body></html>

@@ -1,0 +1,1081 @@
+{
+ "meta": [
+  {
+   "as_of": "2026-12-12T13:55:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md",
+   "reader_version": "Disassembler reader: brief v2.12 + rulings to Q176; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock (sentence split + locked text); default code chain incl. steps to µ",
+   "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
+   "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
+   "next_question": 177
+  }
+ ],
+ "status": [
+  {
+   "id": "tuned",
+   "label": "Lines fully right, tuned sets",
+   "pct": 57.1,
+   "n": 2046,
+   "of": 3582,
+   "kind": "measured",
+   "set": "tuned (seen, overstates)",
+   "date": "2026-12-12",
+   "ref": "RESULT20 (word-class rules)"
+  },
+  {
+   "id": "unseen_last",
+   "label": "Lines fully right, newest unseen set (20th, S36/S37, ordinary talk)",
+   "pct": 58.9,
+   "n": 113,
+   "of": 192,
+   "kind": "measured",
+   "set": "unseen at scoring",
+   "date": "2026-12-12",
+   "ref": "RESULT20.md; frozen code 57.3% (110)"
+  },
+  {
+   "id": "unseen_range",
+   "label": "Unseen rounds 17-19 after code fixes (low end)",
+   "pct": 45.8,
+   "n": 88,
+   "of": 192,
+   "kind": "measured",
+   "set": "unseen",
+   "date": "2026-12-12",
+   "ref": "17th 55.2%, 18th 51.6%, 19th 45.8%"
+  },
+  {
+   "id": "ceiling",
+   "label": "Two blind labellers agree on whole lines (label ceiling)",
+   "pct": 52.8,
+   "n": 152,
+   "of": 288,
+   "kind": "measured",
+   "set": "S30-S35",
+   "date": "2026-12-12",
+   "ref": "v2/ceiling/CEILING.txt"
+  },
+  {
+   "id": "conv",
+   "label": "Full conversations C1/C2, lines fully right",
+   "pct": 47.1,
+   "n": 113,
+   "of": 240,
+   "kind": "measured",
+   "set": "unseen (baseline)",
+   "date": "2026-12-11",
+   "ref": "Q156_CONV_RESULT.md"
+  },
+  {
+   "id": "stay",
+   "label": "Old engine: scripted visitor, topic held",
+   "pct": 56.9,
+   "n": 164,
+   "of": 288,
+   "kind": "measured",
+   "set": "practice",
+   "date": "2026-12-07",
+   "ref": "Q108; goal 75% rested"
+  }
+ ],
+ "work": [
+  {
+   "lane": "In flight",
+   "item": "Judge pass on owner and part target",
+   "detail": "Weakest fields on the 20th set (~83%), mostly reader wording.",
+   "since": "2026-12-12",
+   "ref": "RESULT20.md"
+  },
+  {
+   "lane": "Done recently",
+   "item": "General rules for the four weak areas",
+   "detail": "20th unseen set: 57.3% -> 58.9% (110 -> 113 of 192), 0 lost. Word classes replace four word lists.",
+   "since": "2026-12-12",
+   "ref": "RESULT20.md"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Per-area rates on sets 17-19",
+   "detail": "Gap between sets comes from which sets rules were built from. Weak areas on the 19th: part target, owner, amounts, backward words. Step B clash with Q174 fixed (tuned 2,011 -> 2,016).",
+   "since": "2026-12-12",
+   "ref": "SPREAD_RESULT.md, aldo cff033d"
+  },
+  {
+   "lane": "In flight",
+   "item": "Brief questions Q177-Q188",
+   "detail": "Twelve labelling-brief rulings queued, asked one at a time. Q177 next: cut a leading quantity word off a target (rec. yes 60%).",
+   "since": "2026-12-12",
+   "ref": "BRIEF_QUEUE.md"
+  },
+  {
+   "lane": "In flight",
+   "item": "Project board",
+   "detail": "This page. Refreshed by uploading a new data file.",
+   "since": "2026-12-12",
+   "ref": "Build the Aldo project dashboard"
+  },
+  {
+   "lane": "Waiting on Ben",
+   "item": "Review the special-case list",
+   "detail": "43 code steps that lean on a word list or one case. For each: make it general or leave it. Parser word classes (spaCy) recommended to replace about 18 lists (NEW).",
+   "since": "2026-12-12",
+   "ref": "SPECIAL_CASES.md"
+  },
+  {
+   "lane": "Waiting on Ben",
+   "item": "Context-trained reader seed (dis5)",
+   "detail": "Script ready, not started. Ben: no training right after tests; at most ~20 of 127 failing lines need context.",
+   "since": "2026-12-11",
+   "ref": "Q156; DECIDED 12-11 14:46"
+  },
+  {
+   "lane": "Waiting on Ben",
+   "item": "\"None of us\": us + none vs the unknown slot",
+   "detail": "Caveat raised with Q172, unanswered.",
+   "since": "2026-12-12",
+   "ref": "Q172"
+  },
+  {
+   "lane": "Parked",
+   "item": "Reader training",
+   "detail": "Last resort only (Q121). Two one-seed runs failed their bars (Q152 191, Q154 190 of 480).",
+   "since": "2026-12-11",
+   "ref": "Q121, Q155 withdrawn"
+  },
+  {
+   "lane": "Parked",
+   "item": "Old-engine fault work",
+   "detail": "14 faults from the 12-05 list + goodbye chase (wrong-charge class). Six overnight fixes in the candidate still NEW.",
+   "since": "2026-12-08",
+   "ref": "Q116"
+  },
+  {
+   "lane": "Parked",
+   "item": "Answer picking, 75% held goal",
+   "detail": "Held 164 of 288; a perfect picker reaches only 174-190.",
+   "since": "2026-12-07",
+   "ref": "Q108"
+  },
+  {
+   "lane": "Parked",
+   "item": "Sealed accountants half B",
+   "detail": "Lines only, unopened. Runs once on a frozen reader with the rule written first.",
+   "since": "2026-12-08",
+   "ref": "ACC_B_sealed (never opened)"
+  },
+  {
+   "lane": "Parked",
+   "item": "Stan / Cedric transfer, town test",
+   "detail": "Wait for the reader stage and engine hookup. Cedric's first test is spent (FAIL on protected errors, 11-29); a new sealed character only after closed-loop bars pass on a passing character.",
+   "since": "2026-11-29",
+   "ref": "Q40"
+  },
+  {
+   "lane": "Parked",
+   "item": "Live table simulation (stage 2)",
+   "detail": "NPCs acting on hunger/stance, table list, service orders. Not built.",
+   "since": "2026-12-07",
+   "ref": "split approved 12-07 23:14"
+  },
+  {
+   "lane": "Blocked (not Ben)",
+   "item": "Codex set writing",
+   "detail": "Codex at its weekly limit until 13 Dec (17:19 PC time); blind cloud sessions stand in.",
+   "since": "2026-12-11",
+   "ref": "codex-set-generation"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Q176 unsaid owner filled from the words",
+   "detail": "Step µ on; tuned 1,996 -> 2,011, 0 lost. Pushed.",
+   "since": "2026-12-12",
+   "ref": "aldo fd67d21"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Q175 place after a verb's preposition",
+   "detail": "Step ¶ on; 7 sheet values relabelled.",
+   "since": "2026-12-12",
+   "ref": "aldo ee6313e"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Label ceiling + pooled failures",
+   "detail": "Labellers agree 52.8%; 57% of failing reads have 2+ fault classes.",
+   "since": "2026-12-12",
+   "ref": "aldo 9f90352"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Unseen rounds 17, 18, 19",
+   "detail": "17th PASS, 18th PASS, 19th no gain (code fixes stagnated).",
+   "since": "2026-12-12",
+   "ref": "RESULT18/19"
+  }
+ ],
+ "arch": [
+  {
+   "id": "split",
+   "group": "Reader (stage 1, active)",
+   "part": "Sentence split",
+   "what": "Code cuts the line into sentences; one record part per sentence.",
+   "pct": 92.1,
+   "n": 58,
+   "of": 63,
+   "kind": "measured",
+   "set": "half A (tuned)",
+   "date": "2026-12-08",
+   "note": "Unseen print-shop set: 87.5% (42 of 48)."
+  },
+  {
+   "id": "model",
+   "group": "Reader (stage 1, active)",
+   "part": "Small reader model",
+   "what": "1.5B LoRA reads each sentence with the text locked; fills the fixed JSON record.",
+   "pct": 67.5,
+   "n": 726,
+   "of": 1075,
+   "kind": "measured",
+   "set": "unseen to the reader (10 sets)",
+   "date": "2026-12-10",
+   "note": "Record parts fully right after the code chain; per-field rates below."
+  },
+  {
+   "id": "chain",
+   "group": "Reader (stage 1, active)",
+   "part": "Code steps",
+   "what": "Rule chain after the reader (clock, amounts, form, tense, owners, refs, new fields).",
+   "pct": null,
+   "n": null,
+   "of": null,
+   "kind": "measured",
+   "set": "unseen gain",
+   "date": "2026-12-12",
+   "note": "Gain on unseen rounds: 17th +5.7 pts, 18th +6.3 pts, 19th +1.0 pt (scorer fix)."
+  },
+  {
+   "id": "scene",
+   "group": "Reader (stage 1, active)",
+   "part": "Scene steps (addressee)",
+   "what": "Addressee = name said, else last speaker, owner override, unnamed question goes to who answers.",
+   "pct": 75.0,
+   "n": 36,
+   "of": 48,
+   "kind": "measured",
+   "set": "unseen (S11 vet clinic)",
+   "date": "2026-12-09",
+   "note": "S12 drama club 62.5% (30 of 48). Group lines still open."
+  },
+  {
+   "id": "record",
+   "group": "Reader (stage 1, active)",
+   "part": "Whole record",
+   "what": "Every field of every part right for the line.",
+   "pct": 45.8,
+   "n": 88,
+   "of": 192,
+   "kind": "measured",
+   "set": "unseen (19th)",
+   "date": "2026-12-12",
+   "note": "Tuned 56.3%. Label ceiling 52.8%. Same 19th set now 50.0% after later fixes (seen)."
+  },
+  {
+   "id": "state",
+   "group": "Engine (agreed design)",
+   "part": "State + ledger",
+   "what": "Authoritative record of what happened; executors return receipts.",
+   "pct": null,
+   "n": null,
+   "of": null,
+   "kind": "measured",
+   "set": "",
+   "date": "",
+   "note": "Unmeasured on the new record (not hooked up)."
+  },
+  {
+   "id": "scenesense",
+   "group": "Engine (agreed design)",
+   "part": "Scene sense",
+   "what": "Who is here, what is on the table, open topics.",
+   "pct": null,
+   "n": null,
+   "of": null,
+   "kind": "measured",
+   "set": "",
+   "date": "",
+   "note": "Unmeasured on the new record."
+  },
+  {
+   "id": "planner",
+   "group": "Engine (agreed design)",
+   "part": "Planner + task book + memories",
+   "what": "Decides with game rules: required / optional / forbidden.",
+   "pct": 56.9,
+   "n": 164,
+   "of": 288,
+   "kind": "measured",
+   "set": "practice, old reader",
+   "date": "2026-12-07",
+   "note": "Old engine, scripted visitor 'topic held'. Goal 75% rested (Q108)."
+  },
+  {
+   "id": "writer",
+   "group": "Engine (agreed design)",
+   "part": "Writer + template",
+   "what": "Words only what was approved. Template always on PC runs; writer off.",
+   "pct": null,
+   "n": null,
+   "of": null,
+   "kind": "measured",
+   "set": "",
+   "date": "",
+   "note": "Unmeasured as its own part."
+  }
+ ],
+ "fields": [
+  {
+   "field": "source",
+   "pct": 100.0,
+   "kind": "measured"
+  },
+  {
+   "field": "recipient",
+   "pct": 98.5,
+   "kind": "measured"
+  },
+  {
+   "field": "refs (backward words)",
+   "pct": 98.4,
+   "kind": "measured"
+  },
+  {
+   "field": "tense",
+   "pct": 96.4,
+   "kind": "measured"
+  },
+  {
+   "field": "form",
+   "pct": 95.3,
+   "kind": "measured"
+  },
+  {
+   "field": "time words",
+   "pct": 95.0,
+   "kind": "measured"
+  },
+  {
+   "field": "amounts",
+   "pct": 91.2,
+   "kind": "measured"
+  },
+  {
+   "field": "part target",
+   "pct": 90.7,
+   "kind": "measured"
+  },
+  {
+   "field": "verb + owner",
+   "pct": 90.0,
+   "kind": "measured"
+  },
+  {
+   "field": "action target",
+   "pct": 87.3,
+   "kind": "measured"
+  }
+ ],
+ "newfields": [
+  {
+   "field": "aspect",
+   "right": 100,
+   "caught": 100
+  },
+  {
+   "field": "unknown",
+   "right": 100,
+   "caught": 96
+  },
+  {
+   "field": "condition",
+   "right": 93,
+   "caught": 88
+  },
+  {
+   "field": "absent",
+   "right": 67,
+   "caught": 100
+  },
+  {
+   "field": "event-tied time",
+   "right": 65,
+   "caught": 93
+  },
+  {
+   "field": "order",
+   "right": 64,
+   "caught": 88
+  }
+ ],
+ "areas": [
+  {
+   "area": "Code rule missing (judge)",
+   "pct": 77.8,
+   "n": 70,
+   "of": 90,
+   "set": "16th set, failing reads",
+   "date": "2026-12-12"
+  },
+  {
+   "area": "Brief leaves it open",
+   "pct": 14.4,
+   "n": 13,
+   "of": 90,
+   "set": "16th set",
+   "date": "2026-12-12"
+  },
+  {
+   "area": "Scorer",
+   "pct": 3.3,
+   "n": 3,
+   "of": 90,
+   "set": "16th set",
+   "date": "2026-12-12"
+  },
+  {
+   "area": "Reader alone",
+   "pct": 2.2,
+   "n": 2,
+   "of": 90,
+   "set": "16th set",
+   "date": "2026-12-12"
+  },
+  {
+   "area": "Needs context",
+   "pct": 1.1,
+   "n": 1,
+   "of": 90,
+   "set": "16th set",
+   "date": "2026-12-12"
+  },
+  {
+   "area": "Answer sheet wrong",
+   "pct": 1.1,
+   "n": 1,
+   "of": 90,
+   "set": "16th set",
+   "date": "2026-12-12"
+  }
+ ],
+ "rounds": [
+  {
+   "round": "9th",
+   "date": "2026-12-09",
+   "sets": "S13-S15",
+   "before": null,
+   "after": 30.0,
+   "n": 86,
+   "of": 288,
+   "result": "baseline",
+   "note": "Fresh blind sets, chain of that day."
+  },
+  {
+   "round": "10th",
+   "date": "2026-12-10",
+   "sets": "S16/S17",
+   "before": 7.8,
+   "after": 32.8,
+   "n": 63,
+   "of": 192,
+   "result": "PASS",
+   "note": "Q135-Q139 conventions + new chain."
+  },
+  {
+   "round": "11th",
+   "date": "2026-12-10",
+   "sets": "S18/S19",
+   "before": 28.1,
+   "after": 32.8,
+   "n": 63,
+   "of": 192,
+   "result": "PASS",
+   "note": "Verb decides form (Q140)."
+  },
+  {
+   "round": "12th",
+   "date": "2026-12-10",
+   "sets": "S20/S21",
+   "before": 36.5,
+   "after": 40.1,
+   "n": 77,
+   "of": 192,
+   "result": "PASS",
+   "note": "Part-target steps b, l."
+  },
+  {
+   "round": "13th",
+   "date": "2026-12-10",
+   "sets": "S22/S23",
+   "before": 48.4,
+   "after": 48.4,
+   "n": 93,
+   "of": 192,
+   "result": "untested",
+   "note": "Candidate steps never fired."
+  },
+  {
+   "round": "14th",
+   "date": "2026-12-10",
+   "sets": "S24/S25",
+   "before": 35.9,
+   "after": 35.4,
+   "n": 68,
+   "of": 192,
+   "result": "FAIL",
+   "note": "Empty-it search retired."
+  },
+  {
+   "round": "15th",
+   "date": "2026-12-11",
+   "sets": "S26/S27",
+   "before": 49.5,
+   "after": 50.5,
+   "n": 97,
+   "of": 192,
+   "result": "PASS",
+   "note": "Q156 code fixes."
+  },
+  {
+   "round": "16th",
+   "date": "2026-12-12",
+   "sets": "S28/S29",
+   "before": 41.7,
+   "after": 45.8,
+   "n": 88,
+   "of": 192,
+   "result": "PASS",
+   "note": "Clock past/to."
+  },
+  {
+   "round": "17th",
+   "date": "2026-12-12",
+   "sets": "S30/S31",
+   "before": 49.5,
+   "after": 55.2,
+   "n": 106,
+   "of": 192,
+   "result": "PASS",
+   "note": "Judge rules."
+  },
+  {
+   "round": "18th",
+   "date": "2026-12-12",
+   "sets": "S32/S33",
+   "before": 45.3,
+   "after": 51.6,
+   "n": 99,
+   "of": 192,
+   "result": "PASS",
+   "note": "Post-17th rules."
+  },
+  {
+   "round": "19th",
+   "date": "2026-12-12",
+   "sets": "S34/S35",
+   "before": 44.8,
+   "after": 45.8,
+   "n": 88,
+   "of": 192,
+   "result": "no gain",
+   "note": "Rules too narrow to recur; +1 pt is a scorer fix."
+  },
+  {
+   "round": "20th",
+   "date": "2026-12-12",
+   "sets": "S36/S37",
+   "before": 57.3,
+   "after": 58.9,
+   "n": 113,
+   "of": 192,
+   "result": "PASS",
+   "note": "General rules on word classes; 3 won, 0 lost. Ordinary-talk set, not like-for-like with 17-19."
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-10-26",
+   "stage": "Old reader",
+   "iteration": "Frame reader, spaCy tier",
+   "outcome": "Replaced by the trained move reader."
+  },
+  {
+   "date": "2026-11-19",
+   "stage": "Move reader",
+   "iteration": "v1.9",
+   "outcome": "FAIL: Stan misses are multi-move lines never seen in training."
+  },
+  {
+   "date": "2026-11-24",
+   "stage": "Move reader",
+   "iteration": "v1.11 history rows",
+   "outcome": "No verdict; outside reviews: pause the retrain loop (Q19)."
+  },
+  {
+   "date": "2026-11-25",
+   "stage": "Move reader",
+   "iteration": "Phase 3 noise floor",
+   "outcome": "Stan 140-146 of 210 (0.67-0.70), Aldo 148-151 of 208 (0.71-0.73), practice."
+  },
+  {
+   "date": "2026-11-28",
+   "stage": "Move reader",
+   "iteration": "Phase 3 complete",
+   "outcome": "Shorter output adopted; CPU 2.8 s -> 1.1 s per line."
+  },
+  {
+   "date": "2026-11-29",
+   "stage": "Transfer",
+   "iteration": "Odile + Cedric sealed run",
+   "outcome": "Odile practice 72.8%; Cedric SPENT, FAIL on protected errors (3/3/2)."
+  },
+  {
+   "date": "2026-11-29",
+   "stage": "Engine",
+   "iteration": "Turn to the engine (Ben)",
+   "outcome": "85-88% of wrong outcomes were engine/scope, not reader."
+  },
+  {
+   "date": "2026-12-07",
+   "stage": "Engine",
+   "iteration": "Fault fixes Q95-Q111",
+   "outcome": "Topic held 157 -> 164 of 288; work rested 12-08 (Q116)."
+  },
+  {
+   "date": "2026-12-07",
+   "stage": "Disassembler",
+   "iteration": "New direction (Ben)",
+   "outcome": "Reader stops proposing moves; fixed JSON record."
+  },
+  {
+   "date": "2026-12-08",
+   "stage": "Disassembler",
+   "iteration": "Untrained read",
+   "outcome": "1.5B 3 of 63, 7B 10 of 63 lines."
+  },
+  {
+   "date": "2026-12-08",
+   "stage": "Disassembler",
+   "iteration": "Seed 1 (v1 brief)",
+   "outcome": "24 of 63 (gate 30 not met)."
+  },
+  {
+   "date": "2026-12-08",
+   "stage": "Disassembler",
+   "iteration": "Seed 1 (brief v2) dis2_s1 / dis2b_s1",
+   "outcome": "30 / 29 of 63; still the readers in use."
+  },
+  {
+   "date": "2026-12-08",
+   "stage": "Disassembler",
+   "iteration": "Training made last resort (Q121)",
+   "outcome": "Code rules + sentence split + locked text from here."
+  },
+  {
+   "date": "2026-12-10",
+   "stage": "Disassembler",
+   "iteration": "Q152 seed (sentence rows)",
+   "outcome": "FAIL 191 of 480 (bar 219; old 210)."
+  },
+  {
+   "date": "2026-12-11",
+   "stage": "Disassembler",
+   "iteration": "Q154 seed (no merged rows)",
+   "outcome": "FAIL 190 of 480."
+  },
+  {
+   "date": "2026-12-11",
+   "stage": "Disassembler",
+   "iteration": "Full conversations (Q156)",
+   "outcome": "Baseline 113 of 240; context to untrained reader fails."
+  },
+  {
+   "date": "2026-12-12",
+   "stage": "Disassembler",
+   "iteration": "Rounds 16-19 + rulings Q157-Q176",
+   "outcome": "Unseen 45.8-55.2%; tuned 56.1%; code fixes stagnated."
+  },
+  {
+   "date": "2026-12-12",
+   "stage": "Disassembler",
+   "iteration": "20th unseen round (general rules)",
+   "outcome": "58.9% (113 of 192), 0 lost; tuned 2,046 of 3,582."
+  }
+ ],
+ "estimates": [
+  {
+   "item": "Disassembler seed 1 (v2 brief), lines of 63",
+   "estimate": "33 (24-42)",
+   "actual": "30",
+   "verdict": "in range",
+   "date": "2026-12-08"
+  },
+  {
+   "item": "Seed dis2b_s1, half A lines of 63",
+   "estimate": "34 (27-41)",
+   "actual": "29",
+   "verdict": "in range, low",
+   "date": "2026-12-08"
+  },
+  {
+   "item": "Q152 seed, lines of 480",
+   "estimate": "235 (205-265)",
+   "actual": "191",
+   "verdict": "below range",
+   "date": "2026-12-10"
+  },
+  {
+   "item": "Q154 seed, lines of 480",
+   "estimate": "203 (185-222)",
+   "actual": "190",
+   "verdict": "in range",
+   "date": "2026-12-11"
+  },
+  {
+   "item": "Twelfth round, gain per cell",
+   "estimate": "+1 (0 to +3)",
+   "actual": "+2, +2, +2, +1",
+   "verdict": "in range",
+   "date": "2026-12-10"
+  },
+  {
+   "item": "Context-trained seed (dis5), PC time",
+   "estimate": "~7 h (guess)",
+   "actual": "not run",
+   "verdict": "parked",
+   "date": "2026-12-11"
+  },
+  {
+   "item": "Context seed reach, failing conversation lines",
+   "estimate": "at most ~20 of 127 (class upper bound)",
+   "actual": "6 by line judge",
+   "verdict": "measured lower",
+   "date": "2026-12-11"
+  },
+  {
+   "item": "Q177 cut leading quantity word",
+   "estimate": "seen sets -10 until relabelled",
+   "actual": "not asked yet",
+   "verdict": "queued",
+   "date": "2026-12-12"
+  }
+ ],
+ "targets": [
+  {
+   "target": "Stan, engine on practice (old move reader)",
+   "bar": "0.70, no kind below 0.50",
+   "now": "0.67-0.70 (140-146 of 210)",
+   "distance": "0.00-0.03 below",
+   "date": "2026-11-25",
+   "kind": "measured"
+  },
+  {
+   "target": "Usable: both characters",
+   "bar": "0.80",
+   "now": "Aldo 0.71-0.73 (148-151 of 208)",
+   "distance": "0.07-0.09 below",
+   "date": "2026-11-25",
+   "kind": "measured"
+  },
+  {
+   "target": "Disassembler sealed bar: lines fully right",
+   "bar": "60% (TRAIN_PLAN, approved Q114)",
+   "now": "45.8-55.2% unseen",
+   "distance": "4.8-14.2 pts below",
+   "date": "2026-12-12",
+   "kind": "measured"
+  },
+  {
+   "target": "Reader VRAM",
+   "bar": "2-3 GB (1 GB stretch)",
+   "now": "1.5B 4-bit, ~0.9 GB per server",
+   "distance": "met",
+   "date": "2026-11-30",
+   "kind": "measured"
+  },
+  {
+   "target": "Reader CPU per line",
+   "bar": "3.5 s median",
+   "now": "3.24 s (dis2_s1 e3)",
+   "distance": "met",
+   "date": "2026-12-08",
+   "kind": "measured"
+  }
+ ],
+ "decisions": [
+  {
+   "q": "Q176",
+   "date": "2026-12-12",
+   "tag": "AGREED",
+   "what": "Unsaid owner filled from the words (\"Thank you\" = speaker; \"do you close, Rosie?\" = Rosie); sheets relabelled."
+  },
+  {
+   "q": "Q175",
+   "date": "2026-12-12",
+   "tag": "AGREED",
+   "what": "Place after a verb's preposition is the action target when nothing else is."
+  },
+  {
+   "q": "Q174",
+   "date": "2026-12-12",
+   "tag": "AGREED",
+   "what": "\"one\" standing for a thing = target + backward word."
+  },
+  {
+   "q": "Q173",
+   "date": "2026-12-12",
+   "tag": "AGREED",
+   "what": "Verbless \"And X?\" = open question."
+  },
+  {
+   "q": "Q172",
+   "date": "2026-12-12",
+   "tag": "AGREED",
+   "what": "\"each of the bags\" = bags + quantity word."
+  },
+  {
+   "q": "Q171",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "\"while ...\" = event-tied time (during)."
+  },
+  {
+   "q": "Q170",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "Commit and push the new-field fixes."
+  },
+  {
+   "q": "Q160",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "\"Front entrance it is.\" = decide, owner speaker."
+  },
+  {
+   "q": "Q158-Q169",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "Details list, unknown slot, absent recipient, condition mark, order and aspect lists, event-tied time, Here = give."
+  },
+  {
+   "q": "Q157",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "16 brief rulings (Ben per point; 9 and 13 in his words)."
+  },
+  {
+   "q": "Q156",
+   "date": "2026-12-11",
+   "tag": "AGREED",
+   "what": "Full-conversation sets with context; context seed only on Ben's later yes."
+  },
+  {
+   "q": "—",
+   "date": "2026-12-11",
+   "tag": "DECIDED",
+   "what": "\"Dont assume training right after tests. we might find more code before testing\""
+  },
+  {
+   "q": "—",
+   "date": "2026-12-11",
+   "tag": "DECIDED",
+   "what": "\"when you report success rates, do so in percentages\""
+  },
+  {
+   "q": "—",
+   "date": "2026-12-09",
+   "tag": "DECIDED",
+   "what": "\"fixes must be generic and non specific\""
+  },
+  {
+   "q": "Q121",
+   "date": "2026-12-08",
+   "tag": "DECIDED",
+   "what": "\"training is only a last resort when it really is just a matter of the engine failing at its base\""
+  },
+  {
+   "q": "—",
+   "date": "2026-12-08",
+   "tag": "DECIDED",
+   "what": "\"A fail is as valuable as a success, only if we get the accurate reason why it failed\""
+  },
+  {
+   "q": "—",
+   "date": "2026-12-07",
+   "tag": "DECIDED",
+   "what": "Reader \"shouldnt know what moves are even possible. it always needs to output the same json.\""
+  },
+  {
+   "q": "—",
+   "date": "2026-12-12",
+   "tag": "NEW",
+   "what": "Parser word classes (spaCy on the PC) to replace ~18 word-list steps: recommended, not reviewed."
+  },
+  {
+   "q": "—",
+   "date": "2026-12-08",
+   "tag": "NEW",
+   "what": "Six overnight old-engine fixes in the candidate (SELFID, JOKEGUARD J1, T8, T10, T11): never reviewed."
+  }
+ ],
+ "areaset": [
+  {
+   "field": "part target",
+   "s17": 90.6,
+   "s18": 85.9,
+   "s19": 79.2
+  },
+  {
+   "field": "verb + owner",
+   "s17": 93.8,
+   "s18": 91.1,
+   "s19": 82.3
+  },
+  {
+   "field": "amounts",
+   "s17": 93.2,
+   "s18": 93.2,
+   "s19": 83.9
+  },
+  {
+   "field": "refs (backward words)",
+   "s17": 99.0,
+   "s18": 97.9,
+   "s19": 91.1
+  },
+  {
+   "field": "action target",
+   "s17": 91.7,
+   "s18": 85.9,
+   "s19": 87.0
+  },
+  {
+   "field": "form",
+   "s17": 94.3,
+   "s18": 92.7,
+   "s19": 92.2
+  },
+  {
+   "field": "tense",
+   "s17": 94.3,
+   "s18": 97.9,
+   "s19": 95.3
+  },
+  {
+   "field": "whole line",
+   "s17": 77.1,
+   "s18": 64.6,
+   "s19": 50.0
+  }
+ ],
+ "spread": [
+  {
+   "group": "Broad: help in 5-6 of 6 scenes",
+   "rules": 9,
+   "s17": 186,
+   "s18": 190,
+   "s19": 120,
+   "note": "carry-over, wording, I/you names and similar: general."
+  },
+  {
+   "group": "Partial: also help the 19th",
+   "rules": 9,
+   "s17": 10,
+   "s18": 27,
+   "s19": 20,
+   "note": ""
+  },
+  {
+   "group": "Narrow: only the sets they came from",
+   "rules": 33,
+   "s17": 67,
+   "s18": 63,
+   "s19": -4,
+   "note": "mostly the special cases; constructions the 19th set never uses."
+  }
+ ],
+ "estnum": [
+  {
+   "item": "Seed v2 (half A)",
+   "date": "2026-12-08",
+   "lo": 24,
+   "mid": 33,
+   "hi": 42,
+   "actual": 30,
+   "of": 63
+  },
+  {
+   "item": "Seed dis2b (half A)",
+   "date": "2026-12-08",
+   "lo": 27,
+   "mid": 34,
+   "hi": 41,
+   "actual": 29,
+   "of": 63
+  },
+  {
+   "item": "Q152 seed (10 sets)",
+   "date": "2026-12-10",
+   "lo": 205,
+   "mid": 235,
+   "hi": 265,
+   "actual": 191,
+   "of": 480
+  },
+  {
+   "item": "Q154 seed (10 sets)",
+   "date": "2026-12-11",
+   "lo": 185,
+   "mid": 203,
+   "hi": 222,
+   "actual": 190,
+   "of": 480
+  }
+ ],
+ "tgtnum": [
+  {
+   "target": "Reader: unseen whole lines",
+   "now": 58.9,
+   "bar": 60,
+   "max": 100,
+   "unit": "%",
+   "note": "sealed bar, TRAIN_PLAN (Q114); now = 20th unseen set",
+   "date": "2026-12-12"
+  },
+  {
+   "target": "Stan engine (old reader)",
+   "now": 68.4,
+   "bar": 70,
+   "max": 100,
+   "unit": "%",
+   "note": "mean of 3 seeds, practice",
+   "date": "2026-11-25"
+  },
+  {
+   "target": "Aldo engine (old reader)",
+   "now": 71.6,
+   "bar": 80,
+   "max": 100,
+   "unit": "%",
+   "note": "'usable' bar, practice",
+   "date": "2026-11-25"
+  },
+  {
+   "target": "Reader CPU per line",
+   "now": 3.24,
+   "bar": 3.5,
+   "max": 5,
+   "unit": " s",
+   "note": "lower is better",
+   "date": "2026-12-08",
+   "lower": true
+  }
+ ]
+}
