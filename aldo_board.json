@@ -1,25 +1,25 @@
 {
  "meta": [
   {
-   "as_of": "2026-12-13T21:30:00Z",
-   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md; coordinator note 12-13 19:15 (aldo fb50cce), CONTEXT_PAIR6_RESULT.md, FAULTS_ALL.md (813 faults); coordinator note 12-13 21:24 (Q220 topic result, frozen 4297337)",
-   "reader_version": "Disassembler reader: brief v2.12 + rulings to Q202; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; default code chain 82 steps (FORM_Q199/Q200 on)",
+   "as_of": "2026-12-14T15:50:00Z",
+   "compiled_from": "project memory (aldo-context-training-q156, aldo-disassembler-reader, MEMORY.md question log), Library aldo-architecture/*_RESULT.md, aldo branch claude/project-thread-5mefl0 @fd67d21; SPREAD_RESULT.md (aldo cff033d); RESULT20.md; RESULT21/22.md, SHEET_CHECK.md, CONTEXT_PHASE1_RESULT.md, CONTEXT_FIX1_RESULT.md, project memory aldo-fault-catalogue (Q195-Q202); disassembler thread note 12-13 16:07 (Q207, aldo 2ac1a8c); coordinator note 12-13 16:49 (aldo 3eaff81), CONTEXT_PAIR4/5_RESULT.md; coordinator note 12-13 19:15 (aldo fb50cce), CONTEXT_PAIR6_RESULT.md, FAULTS_ALL.md (813 faults); coordinator note 12-13 21:24 (Q220 topic result, frozen 4297337); 12-14: disassembler thread (aldo 2477393 Q232, 42fd30f service in final record), group-A/B results Q221-Q231, CONTEXT_PAIR9_RESULT.md (ledger), CONTEXT_Q229_RETEST_RESULT.md (verbless form)",
+   "reader_version": "Disassembler reader: brief v2.12 + rulings to Q232; readers dis2b_s1 e3 / dis2_s1 e3 (1.5B LoRA, trained 12-08); read mode t2lock; code chain with grammar step options (let, adv, one, formula, another, allhalf, copy, formadd, notense, timesunit, wrap, vless, group, futcue, q229, canyou); context service feeds the verbless form into the final record",
    "engine_version": "Old engine build candidate suibqy 4f0afe0 (rested since 12-08, Q116)",
    "phase": "Stage 1: disassembly of natural language (reader only). Engine hookup, Stan/Cedric transfer and the town test wait.",
-   "next_question": 221
+   "next_question": 234
   }
  ],
  "status": [
   {
    "id": "tuned",
-   "label": "Lines fully right, seen pool (new sheet basis, Q207)",
-   "pct": 43.6,
-   "n": 1563,
+   "label": "Lines fully right, seen pool, sentence stage",
+   "pct": 49.6,
+   "n": 1777,
    "of": 3582,
    "kind": "measured",
-   "set": "seen, sentence stage, new sheet basis",
-   "date": "2026-12-13",
-   "ref": "aldo fb50cce after Q212-Q219 (answer sheets completed; scorer now counts action order). All sets seen."
+   "set": "seen, sentence stage",
+   "date": "2026-12-14",
+   "ref": "20th 103, 21st 82, 22nd 69 of 192 each (aldo 2477393). All sets seen."
   },
   {
    "id": "unseen_last",
@@ -90,16 +90,44 @@
   {
    "id": "final",
    "label": "Final record right, all stages (omniscient answer sheet)",
-   "pct": 33.8,
-   "n": 1211,
+   "pct": 36.5,
+   "n": 1309,
    "of": 3582,
    "kind": "measured",
-   "set": "seen, new sheet basis",
-   "date": "2026-12-13",
-   "ref": "20th 86, 21st 66, 22nd 57 (aldo 7a638c9, before Q219 scoring change). All sets seen."
+   "set": "seen, final record",
+   "date": "2026-12-14",
+   "ref": "20th 92, 21st 73, 22nd 65 of 192 each; verbless form from the context service (aldo 42fd30f). All sets seen."
   }
  ],
  "work": [
+  {
+   "lane": "Done recently",
+   "item": "Verbless form from the context service",
+   "detail": "94.1% on a fresh check; on by default and feeding the final record (seen 1,060 -> 1,309).",
+   "since": "2026-12-14",
+   "ref": "aldo 42fd30f"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Answer-sheet clean-up Q223-Q232",
+   "detail": "Wrappers, verbless lines, group address, can-you, make it N; sentence stage seen 49.6%.",
+   "since": "2026-12-14",
+   "ref": "aldo 2477393"
+  },
+  {
+   "lane": "Done recently",
+   "item": "Chat ledger (Q222)",
+   "detail": "Failed its bar (+3.3 vs +5 points); switch off.",
+   "since": "2026-12-14",
+   "ref": "CONTEXT_PAIR9_RESULT.md"
+  },
+  {
+   "lane": "Waiting on Ben",
+   "item": "Said word vs meant noun (Q233)",
+   "detail": "Which noun is the target; held until answered. Then bare number kind.",
+   "since": "2026-12-14",
+   "ref": "GROUP_B.md"
+  },
   {
    "lane": "Done recently",
    "item": "Topic of the scene (Q220)",
@@ -129,10 +157,10 @@
    "ref": "aldo 3eaff81"
   },
   {
-   "lane": "Waiting on Ben",
+   "lane": "Done recently",
    "item": "Walk the fault list",
-   "detail": "New list on the completed answer sheets: 813 exact faults; tense on 754 line-reads, form on 557. Ben goes through them from fault 2; rule-adding paused.",
-   "since": "2026-12-12",
+   "detail": "Sorted into generic fixes and no-rule families; Ben rules the families one at a time (Q221-Q233).",
+   "since": "2026-12-14",
    "ref": "FAULTS_ALL.md"
   },
   {
@@ -386,6 +414,32 @@
    "set": "unseen (5th pair), precision",
    "date": "2026-12-13",
    "note": "Ranker 63.6% (14 of 22). Bar 70%: not met."
+  },
+  {
+   "id": "ctx_verbless",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Verbless line form",
+   "what": "Short verbless line: answer (fragment) when it replies to a question, else formula.",
+   "pct": 94.1,
+   "n": 190,
+   "of": 202,
+   "kind": "measured",
+   "set": "unseen, sure items (fresh 11-13)",
+   "date": "2026-12-14",
+   "note": "Passed all bars; on by default. Drives the final record: seen 1,060 -> 1,309."
+  },
+  {
+   "id": "ctx_ledger",
+   "group": "Context service (standalone, phase 1)",
+   "part": "Chat ledger (who picks up a line)",
+   "what": "Participants join with profiles; the first responder is picked by relevance.",
+   "pct": 56.5,
+   "n": 52,
+   "of": 92,
+   "kind": "measured",
+   "set": "unseen, sure lines (9th pair)",
+   "date": "2026-12-14",
+   "note": "Failed its bar: +3.3 points over said-to 53.3%, bar +5. Switch off."
   },
   {
    "id": "state",
@@ -874,6 +928,24 @@
    "stage": "Disassembler",
    "iteration": "Context: scene topic (Q220)",
    "outcome": "Topic right 51.4% vs 33.0% on a fresh pair; on by default."
+  },
+  {
+   "date": "2026-12-14",
+   "stage": "Disassembler",
+   "iteration": "Tense bugs, grammar fixes, answer-sheet clean-up Q221-Q232",
+   "outcome": "Sentence stage seen 43.6% -> 49.6% (1,777)."
+  },
+  {
+   "date": "2026-12-14",
+   "stage": "Disassembler",
+   "iteration": "Context service verbless form in the final record",
+   "outcome": "Final record seen 1,060 -> 1,309 (36.5%); 20th-22nd 92/73/65."
+  },
+  {
+   "date": "2026-12-14",
+   "stage": "Disassembler",
+   "iteration": "Context: chat ledger (Q222)",
+   "outcome": "Failed its bar (+3.3 vs +5); off."
   }
  ],
  "estimates": [
@@ -977,6 +1049,90 @@
   }
  ],
  "decisions": [
+  {
+   "q": "Q232",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "\"make it N\": no special rule; \"it\" is a backward word as said, N an amount or time, the meant thing from the conversation."
+  },
+  {
+   "q": "Q231",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "A short verbless reply to a request counts as an answer (fragment)."
+  },
+  {
+   "q": "Q230",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "\"Can/Could you X?\" = request at the sentence stage; real ability questions staged."
+  },
+  {
+   "q": "Q229",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "Short verbless line = fragment when it answers a question, else formula (conversation stage)."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-14",
+   "tag": "DECIDED",
+   "what": "\"If the list is closed, thats still alright... An open list that keeps growing is bad, since itll never cover all cases.\""
+  },
+  {
+   "q": "Q228",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "\"want/like/need someone to X\" = X by that someone, future; a request, not recorded as done."
+  },
+  {
+   "q": "Q227",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "Address to a group: recipient \"all\", group names kept, stage-tagged."
+  },
+  {
+   "q": "Q226",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "\"Got it\" and \"its + noun\": \"it\" is a backward word."
+  },
+  {
+   "q": "Q225",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "A verbless line holding a thing or time gets one empty-verb action; none when it holds nothing."
+  },
+  {
+   "q": "Q224",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "want/need/would like/let's to X: X is the action, time future."
+  },
+  {
+   "q": "Q223",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "Main action is the main-clause verb, also after a formula or side clause."
+  },
+  {
+   "q": "Q222",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "Build the chat ledger behind a switch, judge once. Result: failed its bar (+3.3 vs +5), off."
+  },
+  {
+   "q": "Rule",
+   "date": "2026-12-14",
+   "tag": "DECIDED",
+   "what": "\"if you see you have to resirt to an open word list, a specific case rule, or training, inform me first\""
+  },
+  {
+   "q": "Q221",
+   "date": "2026-12-14",
+   "tag": "AGREED",
+   "what": "Fix the three tense-code bugs. Result: +35 line-reads, 0 lost."
+  },
   {
    "q": "Q220",
    "date": "2026-12-13",
